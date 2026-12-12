@@ -1,0 +1,7 @@
+# Solar methodology
+
+The local calculation engine uses approximate solar coordinates based on the US Naval Observatory method: https://aa.usno.navy.mil/faq/sun_approx . Solar elevation thresholds: sunrise/sunset −0.833°, civil −6°, nautical −12°, astronomical −18°. Samples each minute over the local civil day and bisects crossing intervals to roughly one second. This numerical precision is not physical accuracy. Near tangential polar crossings a sub-minute event could be missed. No terrain or actual refraction corrections.
+
+The UI calls nautical dawn and dusk “Can see” and “Can't see” as humorous labels, not assurances of visibility or cycling safety. Eight events, total daylight, change from yesterday and two countdowns are shown on the main screen. The fixed pointer is current time; the dial rotates counterclockwise. Its angular scale is actual elapsed time across the local day (23/24/25 hours as applicable); repeated hours are possible on fall-back days. Times are in the device zone, not inferred from longitude. Automatic device zone should be enabled when traveling; manual coordinates do not change the zone.
+
+Location coordinates and acquisition timestamp are stored locally, with manual entry and forget option. No analytics, remote solar service or geocoding. First load requires a connection, offline shell caching requires successful service worker installation. Device location may be unavailable offline; stored coordinates then work. Hosting providers may see ordinary page requests. No continuous background location tracking.
