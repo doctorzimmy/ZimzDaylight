@@ -64,7 +64,7 @@ function render(){
  $("total").textContent=duration(data.sun.duration);
  $("usable").textContent=duration(data.nautical.duration);
  const delta=Math.round((data.sun.duration-yesterday.sun.duration)/1000);
- $("change").textContent=(delta<0?"−":delta>0?"+":"")+Math.floor(Math.abs(delta)/60)+"m "+Math.abs(delta)%60+"s";
+ $("change").textContent=(delta<0?"−":delta>0?"+":"")+(Math.abs(delta)>=60?Math.floor(Math.abs(delta)/60)+"m ":"")+Math.abs(delta)%60+"s";
 }
 $("locate").addEventListener("click",locate);
 $("info").addEventListener("click",()=>{let b=$("about");b.hidden=!b.hidden;$("info").setAttribute("aria-expanded",String(!b.hidden));});
