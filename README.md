@@ -13,7 +13,7 @@ No advertisements. No subscriptions. No tracking. Just sunlight.
 A TightWad Software project — maximizing consumer surplus since 2026.
 
 ## Status
-0.1.2 development baseline. Solar calculations use approximate USNO solar coordinates and conventional horizon thresholds. All calculations local; device timezone must match location. No external astronomical services. See START-HERE.md for limitations and testing.
+0.1.3 development baseline. Solar calculations use approximate USNO solar coordinates and conventional horizon thresholds. All calculations local; device timezone must match location. No external astronomical services. See START-HERE.md for limitations and testing.
 
 ## Web interface
 
@@ -26,3 +26,9 @@ Three-column Event / Morning / Evening table, ordered astronomical twilight, Can
 ## v0.1.2 — landscape alignment (2026-12-13)
 
 Owner verified v0.1.1 portrait rendering on iPhone and reported misaligned landscape layout. Group dial and current time in one panel; group countdowns, table and totals in another. Explicitly align panels side by side in landscape widths of at least 600 CSS pixels; retain stacked portrait layout. Omit zero minutes in daily change. Advance offline cache version. No solar-engine or location changes. Landscape and portrait regression testing pending.
+
+## v0.1.3 — asset freshness and twilight field study (2026-12-13)
+
+Owner confirmed portrait and landscape alignment in v0.1.2 on iPhone and desktop; both continued to display −0m 23s even though repository JavaScript already omitted zero minutes. Suspected mixed cached assets, not independently confirmed. Version CSS, scripts and manifest URLs; match those exact URLs in the offline shell, reload shell assets on installation and revalidate same-origin requests. Formatting expression unchanged; check displayed −23s after deployment and refresh. Offline regression test pending.
+
+Open research question: should Can / Can't see represent civil (−6°) or nautical (−12°) twilight? Current implementation retains nautical for the labels, countdown and usable-light total until evidence supports a coordinated change. See docs/SOLAR-METHODOLOGY.md for the observation protocol. No change to solar engine, dial, layout or location behavior.
