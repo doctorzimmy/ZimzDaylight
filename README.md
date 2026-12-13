@@ -17,7 +17,7 @@ A TightWad Software project — maximizing consumer surplus since 2026.
 
 ## Web interface
 
-The v0.1.0 opening screen is implemented: fixed-now rotating dial, eight solar events, two countdowns, daily duration/change, automatic location with local fallback and manual coordinates, and offline shell. Enable GitHub Pages from main / root. Automated test file supplied; execution and physical device acceptance remain pending. Widget and additional views deferred.
+The v0.1.0 opening screen is implemented: fixed-now rotating dial, eight solar events, two countdowns, daily duration/change, automatic location with local fallback and manual coordinates, and offline shell. Enable GitHub Pages from main / root. Automated test file supplied; execution and physical device acceptance remain pending. Widget available; additional views deferred.
 
 ## v0.1.1 — approved opening layout (2026-12-13)
 
@@ -32,3 +32,7 @@ Owner verified v0.1.1 portrait rendering on iPhone and reported misaligned lands
 Owner confirmed portrait and landscape alignment in v0.1.2 on iPhone and desktop; both continued to display −0m 23s even though repository JavaScript already omitted zero minutes. Suspected mixed cached assets, not independently confirmed. Version CSS, scripts and manifest URLs; match those exact URLs in the offline shell, reload shell assets on installation and revalidate same-origin requests. Formatting expression unchanged; check displayed −23s after deployment and refresh. Offline regression test pending.
 
 Open research question: should Can / Can't see represent civil (−6°) or nautical (−12°) twilight? Current implementation retains nautical for the labels, countdown and usable-light total until evidence supports a coordinated change. See docs/SOLAR-METHODOLOGY.md for the observation protocol. No change to solar engine, dial, layout or location behavior.
+
+## Widget 0.1.0 — 2026-12-13
+
+Standalone Scriptable script at [widgets/ZimzDaylight.js](widgets/ZimzDaylight.js), with [installation guide](widgets/README.md). Small = four event times, two countdowns, update timestamp; medium adds the fixed-now dial. Automatic location with locally cached fallback, local-only calculations using the verbatim web solar engine, device timezone, 15-minute requested refresh (iOS controls actual schedule), tap opens full app. Nautical visibility threshold retained pending empirical decision; one widget constant controls both visibility times and countdown. Web stays at 0.1.3. Device testing pending. Annual graph, date selection, ride calculator remain deferred. ZimzRadar unchanged.
