@@ -1,6 +1,6 @@
 # START HERE — ZimzDaylight
 
-0.1.0 initial web interface. TightWad Software. Separate from frozen ZimzRadar.
+0.1.1 approved opening-screen layout. TightWad Software. Separate from frozen ZimzRadar.
 
 Open with GitHub Pages (Settings → Pages → Deploy from branch → main / root) or run python3 -m http.server 8000 locally. Use HTTPS or localhost for geolocation and service workers.
 
@@ -9,3 +9,7 @@ Implemented: USNO approximate engine, current location with local fallback/manua
 Field test: grant location, compare all events with trusted tables, observe dial orientation as time advances, verify countdowns and after-event labels, deny permission and test manual entry, test offline after successful shell cache, test DST and polar dates, check phone and tablet layouts. Widget, annual graph, date browsing and ride calculator are deferred. No physical-device test completed by assistant. SVG icon is provisional; verify iOS home-screen appearance. Do not conflate numerical resolution with accuracy.
 
 ZimzRadar 0.4.0 location-aware widget and iPad work deferred to MacBook development. No changes to that repository.
+
+## v0.1.1 — approved opening layout (2026-12-13)
+
+Three-column Event / Morning / Evening table, ordered astronomical twilight, Can / Can't see, civil twilight, sunrise / sunset. Row colors correspond to solar bands. Three daily statistics: daylight (above −0.833°), usable light (above −12°, not a safety guarantee), and daylight change versus yesterday at the same coordinates. Both countdowns and fixed-now dial are unchanged. Owner approved layout; device rendering still requires field testing. Offline shell cache version advanced. No changes to solar engine or location logic.
