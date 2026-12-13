@@ -62,13 +62,14 @@ function render(){
  $("until-sunset").textContent=countdown(data.sun,now,"Sun has set");
  $("until-dark").textContent=countdown(data.nautical,now,"Can't see");
  $("total").textContent=duration(data.sun.duration);
+ $("usable").textContent=duration(data.nautical.duration);
  const delta=Math.round((data.sun.duration-yesterday.sun.duration)/1000);
  $("change").textContent=(delta<0?"−":delta>0?"+":"")+Math.floor(Math.abs(delta)/60)+"m "+Math.abs(delta)%60+"s";
 }
 $("locate").addEventListener("click",locate);
 $("info").addEventListener("click",()=>{let b=$("about");b.hidden=!b.hidden;$("info").setAttribute("aria-expanded",String(!b.hidden));});
 $("coordinates").addEventListener("submit",e=>{e.preventDefault();const o={lat:Number($("lat").value),lon:Number($("lon").value),manual:true,at:Date.now()};if(valid(o)){message="";setLocation(o);$("manual").open=false;}});
-$("forget").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch{}loc=null;data=null;dayKey="";message="Stored location removed. Refresh or enter coordinates.";for(const id of ["astro-rise","astro-set","naut-rise","naut-set","civil-rise","civil-set","sun-rise","sun-set","until-sunset","until-dark","total","change"])$(id).textContent="—";render();});
+$("forget").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch{}loc=null;data=null;dayKey="";message="Stored location removed. Refresh or enter coordinates.";for(const id of ["astro-rise","astro-set","naut-rise","naut-set","civil-rise","civil-set","sun-rise","sun-set","until-sunset","until-dark","total","usable","change"])$(id).textContent="—";render();});
 loc=load();render();locate();setInterval(()=>{if(!document.hidden)render();},1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();locate();}});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(console.warn);
